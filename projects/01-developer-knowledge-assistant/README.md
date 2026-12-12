@@ -1,6 +1,6 @@
-# Lab 1: Build an offline Developer Knowledge Assistant
+# Lab 1: Build a Developer Knowledge Assistant
 
-This beginner lab shows the retrieval part of a [knowledge assistant](../../study-materials/rag/14-capstone-developer-knowledge-assistant-rag.md). It finds a passage in approved sample documentation, quotes it exactly, and cites the source. If evidence is weak or tied, it says so instead of inventing an answer. **This is an extractive baseline, not an LLM or a full RAG application.** It uses no packages outside the Python standard library and makes no network calls.
+This beginner lab shows the retrieval part of a [knowledge assistant](../../../study-materials/rag/14-capstone-developer-knowledge-assistant-rag.md). It finds a passage in approved sample documentation, quotes it exactly, and cites the source. If evidence is weak or tied, it says so instead of inventing an answer. **This is an extractive baseline, not an LLM or a full RAG application.** The default command uses only the Python standard library and makes no network calls. An optional final step adds local model synthesis.
 
 ## 1. Run your first question
 
@@ -39,6 +39,22 @@ python evaluate.py
 
 The [labelled dataset](evals/cases.json) checks the exact cited source, one required phrase, and behavior for restricted, missing, or ambiguous evidence. Expect `9/9 cases passed.` Before changing a matching rule, add an example that captures what you expect; run the old and new versions and inspect any differences. Passing nine small cases is a regression check, not a quality score for real documentation.
 
-## 4. What to build next
+## 4. Optional: turn the retrieved passage into a model answer
 
-Try a synonym-heavy question and see why exact-word matching struggles. Preserve the same permission filter and evaluation dataset when you experiment with ranking or embeddings. A later model integration can add answer synthesis, but it should be optional, validate citations, and never be required for these offline checks. This lab does not provide identity verification, multi-user data isolation, a production knowledge store, or a real cloud deployment.
+You don't need a model to finish the first three steps or run the tests. To try this extension, install [Ollama](https://docs.ollama.com/), run its local service with [cloud features disabled](https://docs.ollama.com/faq#how-do-i-disable-ollama-s-cloud-features) (`OLLAMA_NO_CLOUD=1 ollama serve` in Bash if it isn't already running), and download a small model that your machine can run. The download requires internet access and disk space; the lab sends questions only to the fixed loopback service and does not use an API key or buy credits. Use a model installed on your machine, not a cloud model.
+
+```bash
+ollama pull qwen2.5:1.5b
+python assistant.py --ollama-model qwen2.5:1.5b --json "What does HTTP 502 mean?"
+```
+
+1. **Retrieve as before.** `assistant.py` runs the same permission check and keyword scoring. Missing or tied evidence never reaches Ollama.
+2. **Send only what was selected.** [The adapter](ollama_model.py) sends the question, the single allowed paragraph and its source ID to the local `/api/chat` endpoint. It asks for an answer, one citation ID, and an exact supporting quote.
+3. **Check the reply before printing it.** The app checks the JSON, rejects every ID except the selected one, and looks for the quote in that exact paragraph. The app resolves the title and path from its own manifest rather than trusting the model. For an outage, an invalid reply or model abstention, it prints no generated answer and returns no sources.
+4. **Compare both modes.** Run the same question without the flag. The default quotes the original text; the model can rephrase it and reports the verified quote separately. Try the unsupported lunar-rover example again: it should still abstain, even if Ollama is running.
+
+If Ollama is not running or the model isn't installed, expect `model_unavailable`. Retry after checking `ollama list` and the local service, or omit the flag to read the original passage. Small models can decline or fail the quote check; the output is not guaranteed to match across models. The [adapter tests](test_ollama_model.py) use a fake model or fake HTTP connection and don't require a download.
+
+## 5. What this doesn't prove
+
+A valid source ID and an exact quote do **not** prove that the generated answer follows from the quote. The model can attach real evidence to a wrong claim. Read the citation and verify important claims yourself. The local service is trusted for this lab; don't point sensitive work at a misconfigured or unverified service. This is a public sample corpus and simulated roles, not authentication, a production knowledge store, or a defense against malicious uploaded documents. Try a synonym-heavy question to see where exact-word retrieval still struggles.

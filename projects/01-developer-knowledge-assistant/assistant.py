@@ -84,16 +84,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--role", choices=sorted(ROLE_NAMES), default="learner", help="Synthetic role; not authentication.")
     parser.add_argument("--json", action="store_true", help="Print the structured result.")
+    parser.add_argument("--ollama-model", metavar="NAME", help="Optionally synthesize with an installed local Ollama model.")
     parser.add_argument("question")
     args = parser.parse_args()
     try:
         result = answer(args.question, args.role, load_sources())
+        if args.ollama_model is not None:
+            from ollama_model import OllamaModel, synthesize
+
+            result = synthesize(args.question, result, OllamaModel(args.ollama_model))
     except ValueError as error:
         parser.error(str(error))
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print(result["answer"])
+        if "evidence" in result:
+            print(f'Evidence: "{result["evidence"]}"')
         for source in result["sources"]:
             print(f'Source: {source["title"]} ({source["path"]})')
 
