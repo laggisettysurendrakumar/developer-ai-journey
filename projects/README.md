@@ -1,3 +1,10 @@
 # Runnable projects
 
-Start with the [offline Developer Knowledge Assistant](01-developer-knowledge-assistant/README.md). It uses Python, synthetic documents, and no API key. The lesson capstone pages describe broader build challenges; they are not claims that those applications are already implemented.
+Choose the language you want to learn in. Projects that teach the same concept use the same number in each track.
+
+| Track | First project | What you'll do |
+| --- | --- | --- |
+| [Python projects](python/README.md) | [Developer Knowledge Assistant](python/01-developer-knowledge-assistant/README.md) | Ask the sample docs from your terminal. |
+| [.NET projects](dotnet/README.md) | [Developer Knowledge Assistant](dotnet/01-developer-knowledge-assistant/README.md) | Ask the same sample docs through an ASP.NET Core API. |
+
+Both start offline and use the same sample documents and evaluation cases. The [RAG lessons](../study-materials/rag/README.md) link to related practice in both tracks.

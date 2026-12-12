@@ -14,6 +14,13 @@ Walk through four events: import `v1`, retry `v1`, publish `v2`, then revoke acc
 
 **Expected result:** The counts should be **1, 1, 1, 0**. After step three the visible revision is `v2`. In a real design, also check cached answers and the index's freshness, not only the source table.
 
+## Connect this lesson to code
+
+Trace how the prototype loads files today before designing the incremental index in this lesson.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.

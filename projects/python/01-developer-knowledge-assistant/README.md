@@ -1,6 +1,6 @@
 # Lab 1: Build an offline Developer Knowledge Assistant
 
-This beginner lab shows the retrieval part of a [knowledge assistant](../../study-materials/rag/14-capstone-developer-knowledge-assistant-rag.md). It finds a passage in approved sample documentation, quotes it exactly, and cites the source. If evidence is weak or tied, it says so instead of inventing an answer. **This is an extractive baseline, not an LLM or a full RAG application.** It uses no packages outside the Python standard library and makes no network calls.
+This beginner lab shows the retrieval part of a [knowledge assistant](../../../study-materials/rag/14-capstone-developer-knowledge-assistant-rag.md). It finds a passage in approved sample documentation, quotes it exactly, and cites the source. If evidence is weak or tied, it says so instead of inventing an answer. **This is an extractive baseline, not an LLM or a full RAG application.** It uses no packages outside the Python standard library and makes no network calls.
 
 ## 1. Run your first question
 

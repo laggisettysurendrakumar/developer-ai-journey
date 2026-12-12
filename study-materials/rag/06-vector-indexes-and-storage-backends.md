@@ -14,6 +14,13 @@ On paper, compare two eligible chunks with distances 0.05 and 0.30. A separate t
 
 **Expected result:** Only the two eligible chunks may appear, ordered 0.05 then 0.30. The other tenant's record isn't allowed just because it is closer. In a real store, verify how filtering and approximate retrieval interact, including whether a small candidate set starves the allowed results.
 
+## Connect this lesson to code
+
+The starter deliberately uses local files, not a vector database. Trace what a storage adapter would replace.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.

@@ -6,13 +6,20 @@ A RAG pipeline is a chain of small steps. Preparing documents once is called **i
 
 ### Follow a worked example
 
-At indexing time, read the [502 runbook](../../projects/01-developer-knowledge-assistant/knowledge/http-502.md), split it into a passage, and retain its source path and version. At query time, “What does HTTP 502 mean?” becomes a search. The app finds the passage and either quotes it, as our offline lab does, or passes it to a model in a full RAG app. The answer cites the same source path. If search returns nothing, the request stops with an honest “not enough evidence.” A broken parser and a wrong answer are not the same failure.
+At indexing time, read the [502 runbook](../../projects/python/01-developer-knowledge-assistant/knowledge/http-502.md), split it into a passage, and retain its source path and version. At query time, “What does HTTP 502 mean?” becomes a search. The app finds the passage and either quotes it, as our offline lab does, or passes it to a model in a full RAG app. The answer cites the same source path. If search returns nothing, the request stops with an honest “not enough evidence.” A broken parser and a wrong answer are not the same failure.
 
 ### Try it yourself
 
-From the repository root, run `python projects/01-developer-knowledge-assistant/assistant.py --json "What does HTTP 502 mean?"`. Identify one field that answers the user and another field that proves where the answer came from.
+From the repository root, run `python projects/python/01-developer-knowledge-assistant/assistant.py --json "What does HTTP 502 mean?"`. Identify one field that answers the user and another field that proves where the answer came from.
 
 **Expected result:** Expect `status: "answered"`, a passage in `answer`, and `sources[0].id: "http-502"`. The source ID comes from the stored document, not from the question or the generated answer.
+
+## Connect this lesson to code
+
+Trace one question from the documents to the answer and its source ID.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
 
 ## Reference notes
 

@@ -10,9 +10,16 @@ Give the question “What does HTTP 502 mean?” the expected source `http-502`.
 
 ### Try it yourself
 
-From the repository root run `python projects/01-developer-knowledge-assistant/evaluate.py`. Find the 502 case and one no-answer case. Which properties are actually checked?
+From the repository root run `python projects/python/01-developer-knowledge-assistant/evaluate.py`. Find the 502 case and one no-answer case. Which properties are actually checked?
 
 **Expected result:** Expect `9/9 cases passed.` The current suite checks expected status, exact source IDs, and required text. It is not a test of free-form model judgment or real-world quality. Add a new labeled example when you find a failure the existing nine don't capture.
+
+## Connect this lesson to code
+
+Run the same labeled cases in both tracks and compare failures.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Test the baseline](../../projects/dotnet/01-developer-knowledge-assistant/README.md#test-the-baseline)
 
 ## Reference notes
 

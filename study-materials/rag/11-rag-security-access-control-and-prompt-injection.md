@@ -10,9 +10,16 @@ In the synthetic lab, a learner asking about the deployment rollback checklist f
 
 ### Try it yourself
 
-From the root run `python projects/01-developer-knowledge-assistant/assistant.py --role learner --json "Deployment rollback checklist"`. Repeat with `--role maintainer`. Inspect the status and the source list in each response.
+From the root run `python projects/python/01-developer-knowledge-assistant/assistant.py --role learner --json "Deployment rollback checklist"`. Repeat with `--role maintainer`. Inspect the status and the source list in each response.
 
 **Expected result:** Learner: `unsupported` with an empty `sources` list. Maintainer: `answered` citing `deployment-rollback`. A production test should also ensure restricted passages never enter prompts, logs, cached answers, or cross-tenant results.
+
+## Connect this lesson to code
+
+Compare the two fictional roles. Neither demo substitutes a typed role for real authentication.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Start without any model](../../projects/dotnet/01-developer-knowledge-assistant/README.md#start-without-any-model)
 
 ## Reference notes
 

@@ -10,9 +10,16 @@ A toy search returns a 502 runbook at 0.84, a 504 page at 0.55, and Python setup
 
 ### Try it yourself
 
-Set the same toy minimum to 0.90. Does top-2 force the system to pass two documents? Then ask `HTTP 502` using the [offline lab](../../projects/01-developer-knowledge-assistant/README.md) and compare the kind of evidence it returns.
+Set the same toy minimum to 0.90. Does top-2 force the system to pass two documents? Then ask `HTTP 502` using the [offline lab](../../projects/python/01-developer-knowledge-assistant/README.md) and compare the kind of evidence it returns.
 
 **Expected result:** The toy search should pass **zero** documents and abstain. The offline lab should cite `http-502`, but it uses word overlap, not the toy scores. The point is to keep a separate “not enough evidence” decision.
+
+## Connect this lesson to code
+
+Ask the same question in each language and compare the selected source.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Start without any model](../../projects/dotnet/01-developer-knowledge-assistant/README.md#start-without-any-model)
 
 ## Reference notes
 

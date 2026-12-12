@@ -14,6 +14,13 @@ Measured stages are 120 ms search, 80 ms reranking, 720 ms generation and 60 ms 
 
 **Expected result:** Generation exceeds its allocation by 70 ms. The total is **980 ms** for this request, but it is not a percentile or service promise. If retrieval times out before providing evidence, report that the docs couldn't be checked; don't present a guess as grounded.
 
+## Connect this lesson to code
+
+Use the local prototype to trace the request stages. The latency budget and caching exercises remain design work.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.

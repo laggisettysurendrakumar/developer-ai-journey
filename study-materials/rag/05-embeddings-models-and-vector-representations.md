@@ -14,6 +14,13 @@ A third toy passage has vector `(0.6, 0.8)`. What is its cosine score against `(
 
 **Expected result:** The score is 0.6, so it ranks second. No: check the actual text and identifier before using the evidence. In a real system, embed queries and passages with a compatible model and record the embedding version so an upgrade does not silently mix vector spaces.
 
+## Connect this lesson to code
+
+These apps use word overlap, not embeddings. Compare the offline behavior before trying the vector exercise.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.

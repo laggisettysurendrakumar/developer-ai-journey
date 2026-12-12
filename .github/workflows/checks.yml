@@ -10,7 +10,7 @@ jobs:
         python: ['3.11', '3.13']
     defaults:
       run:
-        working-directory: projects/01-developer-knowledge-assistant
+        working-directory: projects/python/01-developer-knowledge-assistant
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -27,3 +27,15 @@ jobs:
         with:
           python-version: '3.13'
       - run: python scripts/check-project-links.py
+  dotnet-knowledge-assistant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: dotnet build projects/dotnet/01-developer-knowledge-assistant/KnowledgeAssistant.csproj -c Release
+      - run: python projects/dotnet/01-developer-knowledge-assistant/check.py

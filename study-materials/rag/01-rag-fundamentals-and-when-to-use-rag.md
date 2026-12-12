@@ -23,7 +23,7 @@ A model may know what a 502 means in general. It cannot know which logs your tea
 
 1. **Prepare the sources.** The lab reads titles and paragraphs from a few Markdown files. A larger system often does this ahead of time and stores passages in a searchable index. This is called *indexing*.
 2. **Ask the question.** Use “What does HTTP 502 mean?” as the search query. At this point the system is doing work for one request, so this part is called *query time*.
-3. **Find evidence.** The demo looks for important words shared by the question and a passage. The words `HTTP` and `502` match the [sample 502 runbook](../../projects/01-developer-knowledge-assistant/knowledge/http-502.md). The Python setup and Linux status docs do not provide that evidence.
+3. **Find evidence.** The demo looks for important words shared by the question and a passage. The words `HTTP` and `502` match the [sample 502 runbook](../../projects/python/01-developer-knowledge-assistant/knowledge/http-502.md). The Python setup and Linux status docs do not provide that evidence.
 4. **Return an answer with a source.** The lab prints the passage exactly and shows the file it came from. In a full RAG application, a language model would receive the question and the selected passage, then write an answer your app could check and cite. The lab deliberately skips the model so you can see what retrieval contributes on its own.
 
 Example of a grounded answer a model could write from this passage: “A 502 means the gateway got an invalid response from an upstream server. Start by comparing the gateway and upstream logs for the same request.” The source matters: it lets you check that the suggested first step didn't come from nowhere.
@@ -33,7 +33,7 @@ Example of a grounded answer a model could write from this passage: “A 502 mea
 You need Python 3.11 or newer and a copy of this repository. No API key or packages to install. From the repository root, run:
 
 ```bash
-cd projects/01-developer-knowledge-assistant
+cd projects/python/01-developer-knowledge-assistant
 python assistant.py "What does HTTP 502 mean?"
 ```
 
@@ -56,7 +56,14 @@ Expected output:
 I don't have enough matching evidence in the sample docs.
 ```
 
-The question didn't change; the evidence did. That's why a reliable assistant must know when to stop and say it doesn't have enough information. See the [full offline lab](../../projects/01-developer-knowledge-assistant/README.md) for a walkthrough of access filtering and the evaluation cases.
+The question didn't change; the evidence did. That's why a reliable assistant must know when to stop and say it doesn't have enough information. See the [full offline lab](../../projects/python/01-developer-knowledge-assistant/README.md) for a walkthrough of access filtering and the evaluation cases.
+
+## Connect this lesson to code
+
+Run a cited request, then remove the evidence for one run.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Start without any model](../../projects/dotnet/01-developer-knowledge-assistant/README.md#start-without-any-model)
 
 ## 5. How do you tell whether it worked?
 

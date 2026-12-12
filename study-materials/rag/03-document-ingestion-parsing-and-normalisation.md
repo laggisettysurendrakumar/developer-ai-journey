@@ -14,6 +14,13 @@ Make a toy record on paper from this raw line: `# HTTP 502 ⏎⏎ Check upstream
 
 **Expected result:** Title `HTTP 502`; body `Check upstream logs.`; ID `http-502`; revision `v2`. An idempotent importer should leave **one** published record for that revision, not create a second copy.
 
+## Connect this lesson to code
+
+Open the sample manifest and compare a source record with its Markdown file.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.

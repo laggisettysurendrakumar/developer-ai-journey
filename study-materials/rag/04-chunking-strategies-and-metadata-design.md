@@ -14,6 +14,13 @@ Plan chunks for: A) “502: compare gateway and upstream logs for the same reque
 
 **Expected result:** A and C need to stay discoverable under the 502 topic, ideally as one coherent passage or linked sibling chunks. B is a separate 504 passage; retrieve it only if the question needs it. Keeping all three in one unlabeled chunk hides that distinction.
 
+## Connect this lesson to code
+
+Compare the paragraph boundaries used by these small implementations; the production chunking exercise is in this lesson.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.

@@ -14,6 +14,13 @@ Keyword ranks are A, B, C. Semantic ranks are C, A, D. Use this teaching rule: g
 
 **Expected result:** A = 5, C = 4, B = 2, D = 1. The merged order is A, C, B, D. A appears once, not twice. This hand calculation shows rank fusion; a reranker could still reorder these candidates after inspecting their actual content.
 
+## Connect this lesson to code
+
+Use the lexical baseline to see what exact-code matching can do; hybrid ranking is not implemented here.
+
+- [Python project](../../projects/python/01-developer-knowledge-assistant/README.md)
+- [.NET project: Trace the request](../../projects/dotnet/01-developer-knowledge-assistant/README.md#trace-the-request)
+
 ## Reference notes
 
 The sections below give the implementation details once the example makes sense.
