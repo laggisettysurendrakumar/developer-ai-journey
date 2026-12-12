@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 sealed record PassageSource(string Id, string Title, HashSet<string> Roles, string[] Paragraphs);
 sealed record Citation(string Id, string Title, string Path);
-sealed record Reply(string Status, string Answer, Citation[] Sources, string Mode = "offline");
+sealed record Reply(string Status, string Answer, Citation[] Sources, string Mode = "offline", string? Evidence = null);
 static class Knowledge
 {
     public static readonly HashSet<string> Roles = new(StringComparer.Ordinal) { "learner", "maintainer" };

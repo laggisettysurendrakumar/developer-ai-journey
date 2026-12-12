@@ -28,13 +28,13 @@ Expect `status: "answered"`, `mode: "offline"`, the quoted passage, and one cita
 
 ## 3. Optional: add local model synthesis
 
-Install and start Ollama separately, download a model you can run on your hardware, and use its exact installed name. No model is started or downloaded by this project. From the repo root, with Bash:
+Install [Ollama](https://docs.ollama.com/) separately. Start the service with [cloud features disabled](https://docs.ollama.com/faq#how-do-i-disable-ollama-s-cloud-features) (in Bash, use `OLLAMA_NO_CLOUD=1 ollama serve` if it is not already running), download a local model you can run on your hardware, and use its exact installed name. The download needs internet access and disk space. No model is started or downloaded by this project. From the repo root, with Bash:
 
 ```bash
 RAG_OLLAMA_MODEL=YOUR_INSTALLED_MODEL dotnet run --project projects/dotnet/01-developer-knowledge-assistant/KnowledgeAssistant.csproj -- --LabPort=5080
 ```
 
-Stop the earlier offline process first. Repeat the same HTTP request. If the local model follows the format, expect `mode: "local-model"`, reworded text, and the same verified source ID. [Synthesis.cs](Synthesis.cs) talks only to Ollama on loopback, passes only the already-selected allowed passage, and refuses a result without its matching citation. It doesn't call the model for missing or ambiguous evidence. Invalid shape, timeout or service unavailability yields no generated answer. A valid citation ID doesn't prove every generated claim; read the source. This still uses lexical retrieval, not embeddings or production authorization.
+Stop the earlier offline process first. Repeat the same HTTP request. If the local model follows the format, expect `mode: "local-model"`, reworded text, and the same verified source ID. [Synthesis.cs](Synthesis.cs) talks only to Ollama on loopback, passes only the already-selected allowed passage, and refuses a result without its matching citation and an exact supporting quote. It doesn't call the model for missing or ambiguous evidence. Invalid shape, timeout or service unavailability yields no generated answer. A valid citation ID doesn't prove every generated claim; read the source. This still uses lexical retrieval, not embeddings or production authorization.
 
 ## 4. Test the baseline
 
@@ -45,4 +45,4 @@ dotnet build projects/dotnet/01-developer-knowledge-assistant/KnowledgeAssistant
 python projects/dotnet/01-developer-knowledge-assistant/check.py
 ```
 
-Expect all nine shared cases and the invalid-input checks to pass. The script starts its own process on a free loopback port; it doesn't need Ollama. The app itself doesn't require Python. For the retrieval-to-generation walkthrough see [RAG fundamentals](../../../study-materials/rag/01-rag-fundamentals-and-when-to-use-rag.md).
+Expect all nine shared cases and the invalid-input checks to pass. The script starts its own process on a free loopback port; it doesn't need Ollama. The app itself doesn't require Python. The scripted model check uses a tiny fake Ollama endpoint to validate the protocol and rejection behavior; it does not run a real model. For the retrieval-to-generation walkthrough see [RAG fundamentals](../../../study-materials/rag/01-rag-fundamentals-and-when-to-use-rag.md).

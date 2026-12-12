@@ -6,7 +6,7 @@ The objective is to understand the whole system rather than simply learn one vec
 
 ## Who this course is for
 
-Developers who know basic programming, JSON, APIs, and the fundamentals of LLMs. Python is used for small teaching examples. The capstone also includes an ASP.NET Core integration challenge.
+Developers who know basic programming, JSON, APIs, and the fundamentals of LLMs. You can use Python or ASP.NET Core for project practice. Some numeric and architecture exercises use pseudocode or small Python examples.
 
 ## What I should be able to do by the end
 
@@ -32,7 +32,7 @@ Both use the same sample documents and evaluation cases. Each lesson points to t
 
 ## Work through the course
 
-Every lesson starts from a concrete problem, explains what the technique does and when to use it, and gives you a worked example plus a practice step with the expected result. Follow the same fictional HTTP 502 runbook through the sequence. Some exercises are paper walkthroughs; the commands that run locally use the [offline Python starter](../../projects/python/01-developer-knowledge-assistant/README.md). The starter is a tested retrieval baseline, not a complete model-based RAG deployment.
+Every lesson starts from a concrete problem, explains what the technique does and when to use it, and gives you a worked example plus a practice step with the expected result. Follow the same fictional HTTP 502 runbook through the sequence. Some exercises are paper walkthroughs; the commands that run locally use the [offline Python starter](../../projects/python/01-developer-knowledge-assistant/README.md). Both starters have a tested offline mode and an optional local-model step. Their retrieval is lexical; vector search and production deployment remain capstone extensions.
 
 From the repository root, use `python` as shown, or `python3` or `py -3` if that is your local launcher. Start with lesson 01; in lesson 14, use the existing lab as the first verified milestone before extending it.
 
