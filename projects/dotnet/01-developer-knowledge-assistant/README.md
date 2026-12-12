@@ -38,7 +38,7 @@ Stop the earlier offline process first. Repeat the same HTTP request. If the loc
 
 ## 4. Test the baseline
 
-With Python 3.11+ available for the shared integration check, from the repo root:
+Stop any Ollama service before running the integration check so its test fixture can own loopback port 11434. With Python 3.11+ available, run from the repo root:
 
 ```bash
 dotnet build projects/dotnet/01-developer-knowledge-assistant/KnowledgeAssistant.csproj -c Release

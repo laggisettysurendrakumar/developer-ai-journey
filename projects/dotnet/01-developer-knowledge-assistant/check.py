@@ -100,8 +100,7 @@ class FakeOllama(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 with server("fixture") as origin:
-    _, result = ask(origin, {"question": "HTTP 502"})
-    assert result["status"] == "model_unavailable" and result["sources"] == []
+    # Bind the port before sending anything: a running Ollama is never contacted by the test.
     # A deterministic stand-in for the local HTTP protocol; no real model or network account.
     with HTTPServer(("127.0.0.1", 11434), FakeOllama) as mock:
         thread = Thread(target=mock.serve_forever, daemon=True)
@@ -120,4 +119,6 @@ with server("fixture") as origin:
         finally:
             mock.shutdown()
             thread.join(timeout=3)
+    _, result = ask(origin, {"question": "HTTP 502"})
+    assert result["status"] == "model_unavailable" and result["sources"] == []
     print("PASS local-model protocol, missing service, restricted evidence, and rejected citation/quote.")
