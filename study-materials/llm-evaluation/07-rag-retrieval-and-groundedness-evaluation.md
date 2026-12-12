@@ -1,5 +1,23 @@
 # 07 — RAG Evaluation: Retrieval and Groundedness
 
+## Start here: Score retrieval and the answer separately
+
+Retrieval evaluation asks whether the search put the right evidence in front of the model. Groundedness evaluation asks whether that evidence supports the final claims. They answer different questions, so separate them before changing a search setting or prompt.
+
+### Worked example
+
+For the 502 question, suppose the ranked results are `python-setup`, `http-502`, and `service-status`. With one expected source, hit@1 is 0, hit@3 is 1, and reciprocal rank is 1/2. If the model then says “restart the gateway immediately,” the answer still fails the support check.
+
+### Try it yourself
+
+Move `http-502` to first place without changing the generated answer. Which metrics change? Open the [shared case list](../../projects/python/01-developer-knowledge-assistant/evals/cases.json) for the exact expected citation.
+
+**Expected result:** Hit@1 becomes 1, hit@3 remains 1, and reciprocal rank becomes 1. Groundedness still fails: rearranging search results does not retroactively make an unsupported instruction true.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Evaluate search separately from generation
 
 A RAG system retrieves documents and then asks a model to generate an answer from the retrieved context. If retrieval returns the wrong evidence, the model may be unable to answer correctly.

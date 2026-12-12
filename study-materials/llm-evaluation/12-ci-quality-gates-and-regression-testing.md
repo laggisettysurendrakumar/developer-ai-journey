@@ -1,5 +1,23 @@
 # 12 — CI Quality Gates and Regression Testing
 
+## Start here: Use checks that can stop a bad release
+
+A quality gate is a rule that a version must pass before it can ship. Use fast deterministic checks for every proposed change, and broader model evaluations when a release actually changes model behavior. Decide which failures are unacceptable even if all the other scores improve.
+
+### Worked example
+
+Suppose your toy baseline passed 6/9 cases. The candidate passes 7/9 by fixing two no-answer cases but now cites the wrong source for a 502. If correct citations on high-priority cases are a hard gate, the new build fails the gate. Put the case ID and expected versus actual outcome in the report so a beginner knows where to start.
+
+### Try it yourself
+
+Open the [course workflow](../../.github/workflows/checks.yml). Find the offline Python evaluation command. On paper, define a separate release rule for the `restricted` case and decide what exit status an automated failure should return.
+
+**Expected result:** A learner seeing a restricted source is a hard failure, regardless of the average. A failing evaluation exits nonzero so CI can stop progression. This repo's fast checks use synthetic fixtures without a paid model; any larger live-model release gate is an extension, not a claim about existing CI.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Evaluation should be part of delivery
 
 Manual evaluation is useful during discovery. Mature GenAI teams automate the repeatable parts so prompt, model, retrieval, and code changes are checked before release.

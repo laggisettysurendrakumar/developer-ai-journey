@@ -1,5 +1,23 @@
 # 05 — Expressions, Functions, Loops, and Dynamic Blocks
 
+## Start here: Give each repeated resource a stable name
+
+A Terraform expression computes a value, and `for_each` repeats something using named keys. Use named keys for resources such as environments when identity matters. A list position can shift after you insert a new item, but a map key such as `dev` stays recognizable.
+
+### Worked example
+
+Imagine a map with `dev = 1` and `test = 2`, used to generate two configurations. Terraform can refer to the instances by `dev` and `test`. Add `prod = 3`: the new key identifies the new instance. You can reason about the key change on paper without opening an Azure subscription.
+
+### Try it yourself
+
+Swap the order of dev and test in the map and then remove dev. Which addresses should change from the key operation alone? Compare that with inserting an item at the beginning of an indexed list.
+
+**Expected result:** Reordering map entries changes neither key. Removing dev removes the dev instance while test keeps its address. List insertion can shift later positions. Always inspect an actual plan in a disposable test environment before applying; this example does not provision anything.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Why expressions matter
 
 Terraform expressions allow configuration to be reusable and data-driven. I use them to avoid repeating similar resource blocks and to derive names and values consistently.

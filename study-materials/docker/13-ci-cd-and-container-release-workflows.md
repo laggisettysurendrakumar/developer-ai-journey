@@ -1,5 +1,23 @@
 # 13 — CI/CD and Container Release Workflows
 
+## Start here: Follow one image from commit to rollback
+
+A release workflow is a repeatable route from source code to a deployed image. Build and test once, then promote the same immutable image. If production needs the same bits staging tested, don't run a second build with a tag that can move.
+
+### Worked example
+
+Suppose commit A builds image digest `sha256:A` (shortened for illustration). The pipeline runs tests and an image check, then deploys that digest to staging. A smoke request returns HTTP 200, so the deployment step promotes the exact same digest. Commit B builds a different digest and its smoke request fails. The release gate stops B; production is still on A. No cloud account is needed for this walkthrough.
+
+### Try it yourself
+
+On paper, trace A and B through **build → test → staging → smoke check → production**. Then assume B passed but caused trouble later. Which identifier would you choose to roll back?
+
+**Expected result:** Deploy A's last verified full digest, not whatever happens to be tagged `latest`. Check the health endpoint again after rollback. Rolling back the image does not, by itself, roll back a database migration.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## What a container release pipeline should achieve
 
 A release pipeline should build a known image, test it, scan it, publish it, and deploy that same immutable image to the target environment. Rebuilding a different image later weakens confidence that the tested artifact is the one being deployed.

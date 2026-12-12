@@ -1,5 +1,23 @@
 # 10 — Statistics, Confidence and Experiment Design
 
+## Start here: Measure improvement on the same questions
+
+A paired comparison runs the old and new versions on the same cases. It shows which specific cases improved or regressed. A small dataset can be useful for catching known problems, but it does not justify a broad claim about all real users.
+
+### Worked example
+
+On five synthetic cases, old outcomes are pass, pass, fail, pass, fail. New outcomes are pass, fail, pass, pass, pass. The totals go from 3/5 to 4/5, but case 2 regressed while cases 3 and 5 improved. If case 2 is permission filtering, the regression matters more than the average.
+
+### Try it yourself
+
+Count wins, losses and unchanged cases. Then decide whether “quality improved by 20 percentage points in production” follows from these data.
+
+**Expected result:** Two wins, one loss, two unchanged. The observed score on this exact fixture rose from 60% to 80%; that is not a production estimate. Grow a representative held-out set and assess uncertainty before making a wider claim.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Why a score needs context
 
 Suppose a new prompt improves evaluation accuracy from 82% to 86% on 25 examples. That may look useful, but a small dataset can produce unstable estimates. The apparent improvement may not hold for new users or different input types.

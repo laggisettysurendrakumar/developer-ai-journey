@@ -1,5 +1,23 @@
 # 09 — Model Selection, Quality and Benchmarks
 
+## Start here: Pick a model using your own acceptance rules
+
+Model selection is choosing a model that fits your actual users, required quality, latency, and cost. A leaderboard can help you shortlist, but it cannot tell you whether your app cites the right runbook or can answer within its budget.
+
+### Worked example
+
+Use a pretend five-case evaluation. Model A gets 4 of 5 correct, cites every source it uses, and takes 450 ms in the sample. Model B gets 5 of 5 correct under a task-only rubric but invents a citation in one answer and takes 700 ms. Your requirements are at least 4 of 5 task checks, zero invented citations, and latency at or below 600 ms in this toy test.
+
+### Try it yourself
+
+Pick the eligible model and state what more you'd measure before a real release. Which requirements are hard gates versus a number you use to compare contenders?
+
+**Expected result:** A is the only eligible candidate. B misses the citation and latency gates even with a higher task score. In a real comparison, use the same dataset, prompts, configuration and measurement conditions, and collect enough requests to meaningfully assess latency percentiles.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## There is no best model for every workload
 
 Different models have different strengths, latencies, costs, context limits, modalities, and availability. Select a model using actual application requirements and representative tests.

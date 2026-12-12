@@ -1,5 +1,23 @@
 # 11 — Evaluation, Testing and Observability for GenAI
 
+## Start here: Turn a model failure into a repeatable check
+
+Testing checks behavior you expect to hold. Evaluation measures usefulness on representative examples. Observability helps you explain what happened during a real request. You need all three because a valid response can still be wrong, and a good evaluation score won't diagnose an incident by itself.
+
+### Worked example
+
+The assistant gives a plausible 502 fix but cites Python setup. A schema test can still pass because the response is well-formed. A labeled evaluation should fail because it expects the 502 source. A trace can then show whether the retriever returned the wrong document or the generator cited the wrong one. The [starter evaluation](../../projects/python/01-developer-knowledge-assistant/evals/cases.json) gives you concrete examples.
+
+### Try it yourself
+
+Given a trace whose retrieved source is `http-502` but whose returned source is `python-setup`, decide which stage to inspect first. Then flip the example: the retriever found only `python-setup`.
+
+**Expected result:** Inspect generation or response validation in the first case. Inspect query or retrieval in the second. The initial response symptom looks the same, but the likely fix is different. Keep synthetic IDs in traces rather than dumping sensitive prompts.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Why ordinary unit tests are not enough
 
 Traditional software usually has deterministic expected outputs for a given input. Generative outputs can vary. Testing must therefore check important properties and task quality, not only exact wording.

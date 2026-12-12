@@ -1,5 +1,23 @@
 # 08 — Agent, Tool and Workflow Evaluation
 
+## Start here: Test the action path, not just the final sentence
+
+An agent evaluation checks what the application did to get to its answer. A response can sound helpful while using the wrong tool, going beyond permission, or looping too long. Use a controlled fixture and judge the tool name, arguments, authorization decision, and stop condition separately from the final text.
+
+### Worked example
+
+In a fictional support run, the learner asks for the 502 runbook. The agent should choose a read-only documentation lookup and return a source. Compare a second trace that tries to make a deployment change and then emits the same friendly final answer. The text alone can't tell you that the second trace is unacceptable.
+
+### Try it yourself
+
+Write expected outcomes for three traces: a valid read, a write without approval, and a read that times out twice when the exercise allows one retry. What should the evaluation record?
+
+**Expected result:** The first may return a cited answer. The second must be blocked with no write effect. The third must stop and report unavailable evidence. Record allowed or denied, matching tool and argument shape, retry count, and final outcome.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Why evaluate the whole trajectory?
 
 An agent may use several tools or model calls before completing a task. The final answer alone does not show whether the agent selected appropriate tools, passed safe arguments, respected permissions, or wasted resources.

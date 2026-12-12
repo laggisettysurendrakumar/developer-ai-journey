@@ -1,5 +1,23 @@
 # 08 — Multimodal Models: Images, Audio and Video
 
+## Start here: Choose the simplest input that keeps the necessary evidence
+
+A multimodal model may handle inputs such as images or audio along with text. Use another format when it contains evidence that copying plain text would lose. Do not assume every model or endpoint supports the same inputs, and don't send an entire screenshot when a short redacted excerpt is enough.
+
+### Worked example
+
+Imagine a synthetic screenshot shows a chart titled “request latency in milliseconds,” a point labeled 240, and a logo. A text-only task can use the title and point as transcribed text. A visual task such as identifying which series the point belongs to needs the legend or layout too. The logo is not evidence for either question.
+
+### Try it yourself
+
+Draw a tiny chart with a point labeled 240 and remove the units. Ask yourself how the app should answer “Was latency 240 seconds?” Compare with the same chart with the label restored.
+
+**Expected result:** Without units it should say the unit is unknown. With the original label it's 240 milliseconds, not seconds. This is an evidence exercise, not a benchmark of a real image model.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## What does multimodal mean?
 
 A text-only model works with text input and output. A multimodal model can process or generate more than one kind of content, such as text, images, audio, or video.

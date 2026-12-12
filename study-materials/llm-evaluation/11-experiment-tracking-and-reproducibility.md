@@ -1,5 +1,23 @@
 # 11 — Experiment Tracking and Reproducibility
 
+## Start here: Leave enough evidence to repeat a comparison
+
+Experiment tracking means recording what ran, not just its score. A result is hard to interpret later without the code revision, model or offline mode, prompt version, dataset, evaluator and test settings. Save enough detail to rerun a comparison without storing private prompts or customer data.
+
+### Worked example
+
+Use the [starter cases](../../projects/python/01-developer-knowledge-assistant/evals/cases.json) as a template. For an invented comparison, keep dataset and evaluator at version 1 for both runs. Candidate B fixes two no-answer cases but loses the expected source on `gateway`; A gets 6/9 and B gets 7/9. The report should show the three changed case IDs, not just the higher total. These are training numbers, not results from the repository's current assistant.
+
+### Try it yourself
+
+From the repository root run `python projects/python/01-developer-knowledge-assistant/evaluate.py`. Draft a local manifest with the repo commit, dataset path, evaluator command, mode `offline`, and the result. How would you record a later change to the dataset?
+
+**Expected result:** The published baseline reports 9/9. Record a distinct dataset version or hash for a changed dataset, and rerun the baseline and candidate on the same revised cases before comparing their scores.
+
+## Reference notes
+
+Read the details below after you can explain the example in your own words.
+
 ## Why results must be reproducible
 
 An evaluation score is useful only when the team knows what produced it. If the dataset, model, prompt, parameters, or retrieval index changes without being recorded, comparing results becomes unreliable.

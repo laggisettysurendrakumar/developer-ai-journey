@@ -21,6 +21,8 @@ Developers who use AI assistants or build applications powered by language model
 
 ## Learning path
 
+**First time here? Follow the 14 lessons in this table.** Start with lessons 01–03, then choose one of the examples and compare your answer with its self-check. Some other notes in this folder use their own lesson numbers; they are optional and grouped separately below. You don't need to read two files with the same number.
+
 | Lesson | Topic | Outcome |
 |---:|---|---|
 | 01 | [Prompt engineering fundamentals](01-prompt-engineering-fundamentals.md) | Understand prompts and the model interaction |
@@ -47,6 +49,35 @@ Start with **[Prompt Engineering Best Practices — Practical Prompt-Creation Pl
 - common mistakes and how to fix them,
 - ready-to-use templates for learning, .NET debugging, unit-test generation, code review, documentation, and architecture comparisons,
 - a repeatable prompt improvement loop.
+
+## Optional reference notes
+
+Use these after the main path when you want another angle on a topic. They are not extra required lessons or a second sequence.
+
+### Prompt basics and context
+
+- [01 prompt engineering foundations and mental model](01-prompt-engineering-foundations-and-mental-model.md)
+- [02 prompt structure role task context constraints](02-prompt-structure-role-task-context-constraints.md)
+- [03 clear instructions and task decomposition](03-clear-instructions-and-task-decomposition.md)
+- [04 context engineering and input boundaries](04-context-engineering-and-input-boundaries.md)
+- [05 zero shot few shot and example design](05-zero-shot-few-shot-and-example-design.md)
+
+### Output formats and routine developer tasks
+
+- [06 output contracts json and structured prompts](06-output-contracts-json-and-structured-prompts.md)
+- [07 prompt patterns for common developer tasks](07-prompt-patterns-for-common-developer-tasks.md)
+
+### Planning and defensive design
+
+- [08 reasoning planning and multi step prompts](08-reasoning-planning-and-multi-step-prompts.md)
+- [09 prompt injection jailbreaks and defensive design](09-prompt-injection-jailbreaks-and-defensive-design.md)
+
+### Evaluation, reuse, and operating a prompt library
+
+- [10 evaluation and iteration for prompts](10-evaluation-and-iteration-for-prompts.md)
+- [11 prompt templates versioning and reuse](11-prompt-templates-versioning-and-reuse.md)
+- [12 advanced prompting for rag tools and agents](12-advanced-prompting-for-rag-tools-and-agents.md)
+- [13 production prompt operations security and governance](13-production-prompt-operations-security-and-governance.md)
 
 ## Suggested learning pace
 
