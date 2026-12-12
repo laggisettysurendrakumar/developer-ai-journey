@@ -10,6 +10,10 @@ The goal is to understand **why a technology is used, how it works, when to choo
 
 ---
 
+## Run your first lab
+
+[Try the offline Developer Knowledge Assistant](projects/01-developer-knowledge-assistant/README.md). Ask a question, inspect its cited Markdown source, and run the evaluation cases. No API key, cloud account, or third-party Python packages required.
+
 ## Start here: how to use this repository
 
 When opening this repository for the first time, follow this sequence:

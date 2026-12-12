@@ -1,0 +1,6 @@
+[
+  {"id": "python-setup", "roles": ["learner", "maintainer"]},
+  {"id": "http-502", "roles": ["learner", "maintainer"]},
+  {"id": "service-status", "roles": ["learner", "maintainer"]},
+  {"id": "deployment-rollback", "roles": ["maintainer"]}
+]

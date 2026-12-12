@@ -1,0 +1,29 @@
+name: Course checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline-knowledge-assistant:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    defaults:
+      run:
+        working-directory: projects/01-developer-knowledge-assistant
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest -v
+      - run: python evaluate.py
+      - run: python assistant.py "What does HTTP 502 mean?"
+  project-doc-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python scripts/check-project-links.py

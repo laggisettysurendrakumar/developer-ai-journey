@@ -1,3 +1,3 @@
-# Projects
+# Runnable projects
 
-Hands-on projects that combine topics from the study materials. Each project should include its goal, architecture, setup, implementation notes, tests and lessons learned.
+Start with the [offline Developer Knowledge Assistant](01-developer-knowledge-assistant/README.md). It uses Python, synthetic documents, and no API key. The lesson capstone pages describe broader build challenges; they are not claims that those applications are already implemented.

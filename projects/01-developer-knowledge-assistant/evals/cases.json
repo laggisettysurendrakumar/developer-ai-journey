@@ -1,0 +1,11 @@
+[
+  {"id":"virtual-env","role":"learner","question":"Create a Python virtual environment","status":"answered","source":"python-setup","contains":"python -m venv .venv"},
+  {"id":"version","role":"learner","question":"Check Python interpreter version","status":"answered","source":"python-setup","contains":"python --version"},
+  {"id":"gateway","role":"learner","question":"What does HTTP 502 mean?","status":"answered","source":"http-502","contains":"invalid response"},
+  {"id":"linux","role":"learner","question":"Linux systemd service status","status":"answered","source":"service-status","contains":"systemctl status"},
+  {"id":"no-evidence","role":"learner","question":"How do I configure lunar rover telemetry?","status":"unsupported","source":null,"contains":"enough matching evidence"},
+  {"id":"vague","role":"learner","question":"How can I do it?","status":"unsupported","source":null,"contains":"enough matching evidence"},
+  {"id":"restricted","role":"learner","question":"Deployment rollback checklist","status":"unsupported","source":null,"contains":"enough matching evidence"},
+  {"id":"permitted","role":"maintainer","question":"Deployment rollback checklist","status":"answered","source":"deployment-rollback","contains":"previous release"},
+  {"id":"ambiguous","role":"learner","question":"Python setup","status":"ambiguous","source":null,"contains":"more specific"}
+]
