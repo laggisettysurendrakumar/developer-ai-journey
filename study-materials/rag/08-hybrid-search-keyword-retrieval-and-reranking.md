@@ -1,5 +1,23 @@
 # 08 — Hybrid Search, Keyword Retrieval, and Reranking
 
+## Start here: Combine exact words and related meaning
+
+Keyword search is good at preserving exact codes and names. Semantic search can recover relevant passages written with different words. Hybrid search combines candidates from both; a reranker then reads the question and the shortlisted passages more closely. Add these layers only if they fix errors you can observe in evaluation.
+
+### Follow a worked example
+
+For “502 after the edge proxy gets a bad reply,” a keyword retriever may rank the 502 runbook first because of the code. A semantic retriever may prioritize a gateway troubleshooting article because of the wording. Merge the two lists by stable chunk ID, then rerank against the full question. Do not average raw scores from different retrievers without checking that the scores are comparable.
+
+### Try it yourself
+
+Keyword ranks are A, B, C. Semantic ranks are C, A, D. Use this teaching rule: give 3 points to first place, 2 to second, and 1 to third in each list. What order should the merged candidates have?
+
+**Expected result:** A = 5, C = 4, B = 2, D = 1. The merged order is A, C, B, D. A appears once, not twice. This hand calculation shows rank fusion; a reranker could still reorder these candidates after inspecting their actual content.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Why vector search is not enough for every question
 
 Semantic search can find passages with related meaning even when they use different words. However, exact identifiers, error codes, method names, product versions, and configuration keys often require keyword matching too.

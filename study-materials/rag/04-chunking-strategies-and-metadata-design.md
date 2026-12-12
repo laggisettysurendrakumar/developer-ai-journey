@@ -1,5 +1,23 @@
 # 04 — Chunking Strategies and Metadata Design
 
+## Start here: Choose a passage that can stand on its own
+
+A chunk is the unit you retrieve, not just a fixed slice of text. An excellent search result is still hard to use if it starts in the middle of an instruction or loses its heading. Start with paragraph- or heading-based chunks for well-structured docs. Add overlap only if evaluation shows useful context is lost at the boundaries.
+
+### Follow a worked example
+
+Suppose one paragraph explains HTTP 502 and the next describes a separate timeout policy. Combining them can make the model confuse two different fixes. Splitting the 502 paragraph after “Check the logs for the same” loses the most important detail: “request.” Keep the complete 502 instruction under its heading, give it a chunk ID such as `http-502#first-check`, and store its source link separately.
+
+### Try it yourself
+
+Plan chunks for: A) “502: compare gateway and upstream logs for the same request.” B) “504: measure upstream response time against the gateway timeout.” C) “502: use the request ID to match both log entries.” Which records should a 502 question be able to retrieve?
+
+**Expected result:** A and C need to stay discoverable under the 502 topic, ideally as one coherent passage or linked sibling chunks. B is a separate 504 passage; retrieve it only if the question needs it. Keeping all three in one unlabeled chunk hides that distinction.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## What is a chunk?
 
 A chunk is a piece of a larger document that can be retrieved independently. Chunking controls what the retriever can find and what context the model receives. Poor chunking can split definitions from explanations or combine unrelated topics.

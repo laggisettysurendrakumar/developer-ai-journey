@@ -1,5 +1,23 @@
 # 14 — Capstone: Developer Knowledge Assistant with RAG
 
+## Start here: Build in layers and prove each one works
+
+The capstone turns the earlier lessons into one learner journey. Start with the **published offline retrieval baseline** so you have something to run and test today. A complete RAG application adds model-based synthesis and may add semantic retrieval. These are your next build milestones, not features already provided by the checked-in lab.
+
+### Follow a worked example
+
+Follow the 502 question through the [starter project](../../projects/01-developer-knowledge-assistant/README.md): load the toy runbook, filter by role, find the passage, show the source, and evaluate the result. Then sketch the next version: a model adapter accepts only the selected evidence, returns a structured answer and source IDs, and must abstain without evidence. Keep the deterministic baseline so you can tell whether adding a model actually improves answers.
+
+### Try it yourself
+
+From the root, run `python projects/01-developer-knowledge-assistant/evaluate.py`. Then use the lab to verify three stories: a 502 question cites its runbook, a question outside the corpus gets no answer, and a learner cannot retrieve the toy maintainer doc. Before adding a model, write down one new evaluation for a paraphrased question.
+
+**Expected result:** The baseline reports **9/9 passed**. It should cite `http-502` in the first story and return no citations in the other two. A paraphrase that shares too few keywords is a useful next test, not a baseline failure to hide. Any future model or .NET version should keep the same access, abstention, and citation checks.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Capstone outcome
 
 Build a RAG-powered Developer Knowledge Assistant over approved, synthetic documentation. The objective is to demonstrate the complete lifecycle: ingestion, chunking, embeddings, indexing, retrieval, grounded generation, evaluation, security, and operations.

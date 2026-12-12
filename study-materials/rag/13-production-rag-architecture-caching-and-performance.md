@@ -1,5 +1,23 @@
 # 13 — Production RAG Architecture, Caching, and Performance
 
+## Start here: Plan for a fast answer without promising a wrong one
+
+Production RAG has latency, cost, and reliability constraints. A latency budget splits the time among search, optional reranking, model generation, and application work. A cache can remove repeated work, but a faster answer is not useful if it comes from a stale runbook or another user's evidence.
+
+### Follow a worked example
+
+For a teaching budget of 1,000 ms, allow 150 ms for retrieval, 100 ms for reranking, 650 ms for generation, and 100 ms for app overhead. Start by measuring real stage timings before tuning them. A cache key needs to reflect the relevant permission scope and data version; a cache hit must still respect current access. If the retriever times out, prefer an honest temporary failure to an unsupported answer.
+
+### Try it yourself
+
+Measured stages are 120 ms search, 80 ms reranking, 720 ms generation and 60 ms app work. Which stage exceeds its budget? Is the total below 1,000 ms? What happens if the retriever times out altogether?
+
+**Expected result:** Generation exceeds its allocation by 70 ms. The total is **980 ms** for this request, but it is not a percentile or service promise. If retrieval times out before providing evidence, report that the docs couldn't be checked; don't present a guess as grounded.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## From prototype to production
 
 A production RAG application needs more than a vector database and a model API. It needs secure identity, resilient dependencies, predictable latency, capacity planning, monitoring, cost control, and a clear support model.

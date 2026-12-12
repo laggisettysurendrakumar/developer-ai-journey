@@ -1,5 +1,23 @@
 # 02 — RAG Architecture and End-to-End Data Flow
 
+## Start here: Two jobs: prepare the docs, then answer a question
+
+A RAG pipeline is a chain of small steps. Preparing documents once is called **indexing**. Searching those documents and using the results for one request happens at **query time**. Even a small prototype should keep these jobs separate: a user should not wait for the whole collection to be rebuilt before getting an answer.
+
+### Follow a worked example
+
+At indexing time, read the [502 runbook](../../projects/01-developer-knowledge-assistant/knowledge/http-502.md), split it into a passage, and retain its source path and version. At query time, “What does HTTP 502 mean?” becomes a search. The app finds the passage and either quotes it, as our offline lab does, or passes it to a model in a full RAG app. The answer cites the same source path. If search returns nothing, the request stops with an honest “not enough evidence.” A broken parser and a wrong answer are not the same failure.
+
+### Try it yourself
+
+From the repository root, run `python projects/01-developer-knowledge-assistant/assistant.py --json "What does HTTP 502 mean?"`. Identify one field that answers the user and another field that proves where the answer came from.
+
+**Expected result:** Expect `status: "answered"`, a passage in `answer`, and `sources[0].id: "http-502"`. The source ID comes from the stored document, not from the question or the generated answer.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Understand the system before choosing a framework
 
 A RAG application is a pipeline, not a single vector database call. I first understand each component and its input/output contract. Frameworks can help connect components, but they do not remove the need to design and test them.

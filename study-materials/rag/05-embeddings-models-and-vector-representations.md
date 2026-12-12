@@ -1,5 +1,23 @@
 # 05 — Embeddings, Models, and Vector Representations
 
+## Start here: Use meaning as one search signal
+
+An embedding turns text into a list of numbers called a vector. A search engine can compare those vectors to find similar meaning, not just identical words. This can help when the question and runbook use different words. For an exact identifier such as HTTP 502, keep a keyword signal as well; a vector score is neither a probability nor proof of correctness.
+
+### Follow a worked example
+
+“The proxy got a bad reply from the service” may mean something close to “the gateway received an invalid upstream response.” As a two-number **toy** example, suppose the query vector is `(1, 0)`, the 502 passage is `(0.8, 0.6)`, and the Python setup passage is `(0, 1)`. All have length 1. Their cosine scores against the query are 0.8 and 0, so the 502 passage ranks first. These vectors are invented, not real model output.
+
+### Try it yourself
+
+A third toy passage has vector `(0.6, 0.8)`. What is its cosine score against `(1, 0)`, and where does it rank? Would that score let you claim the passage diagnoses the exact error?
+
+**Expected result:** The score is 0.6, so it ranks second. No: check the actual text and identifier before using the evidence. In a real system, embed queries and passages with a compatible model and record the embedding version so an upgrade does not silently mix vector spaces.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## What is an embedding?
 
 An embedding model converts input such as text into a list of numbers called a vector. The vector represents learned features of the input. Texts with related meaning may have vectors that are close under a chosen similarity measure.

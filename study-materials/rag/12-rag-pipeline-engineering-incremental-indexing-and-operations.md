@@ -1,5 +1,23 @@
 # 12 — RAG Pipeline Engineering: Incremental Indexing and Operations
 
+## Start here: Update only what changed, but remove what no longer belongs
+
+Incremental indexing means updating part of the search collection instead of rebuilding everything. This saves time and embedding work. It also means you must handle new versions, retries, deletion and revoked access intentionally; simply appending each new version leaves stale advice searchable.
+
+### Follow a worked example
+
+The source starts with 502 advice at revision `v1`. When `v2` arrives, prepare the replacement chunks, validate them, publish them, and retire `v1` for normal queries. If the worker retries the exact same event, it must not produce duplicates. Access revocation needs its own prompt enforcement path; waiting for a slow rebuild is not enough.
+
+### Try it yourself
+
+Walk through four events: import `v1`, retry `v1`, publish `v2`, then revoke access for the learner. Count active learner-visible revisions after each step.
+
+**Expected result:** The counts should be **1, 1, 1, 0**. After step three the visible revision is `v2`. In a real design, also check cached answers and the index's freshness, not only the source table.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## RAG is a living data pipeline
 
 Documents change. Permissions change. Embedding models change. A production RAG system needs a reliable process for initial indexing, incremental updates, deletion, and recovery.

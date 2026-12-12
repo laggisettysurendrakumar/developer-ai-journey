@@ -1,5 +1,23 @@
 # 10 — RAG Evaluation: Retrieval and Answer Quality
 
+## Start here: Find out which step broke
+
+Evaluation means checking behavior against examples with known expectations. Retrieval tests ask whether the right evidence was found; answer tests ask whether the response used it correctly. Keep them separate so you fix the right component. Start with a small labeled set that includes wrong sources, missing evidence, and restricted samples, not just successful questions.
+
+### Follow a worked example
+
+Give the question “What does HTTP 502 mean?” the expected source `http-502`. If search returns that passage second, hit at 1 is 0 and hit at 3 is 1. If the answer still invents a fix, the retrieval test can pass while the answer test fails. One combined “quality” number would hide where to look.
+
+### Try it yourself
+
+From the repository root run `python projects/01-developer-knowledge-assistant/evaluate.py`. Find the 502 case and one no-answer case. Which properties are actually checked?
+
+**Expected result:** Expect `9/9 cases passed.` The current suite checks expected status, exact source IDs, and required text. It is not a test of free-form model judgment or real-world quality. Add a new labeled example when you find a failure the existing nine don't capture.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Why RAG needs separate evaluation
 
 A RAG answer can fail because the right document was not found, because the model misunderstood the evidence, or because the answer was not properly cited. Measuring only final answer quality makes it difficult to identify the cause.

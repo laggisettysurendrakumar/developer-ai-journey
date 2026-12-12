@@ -1,5 +1,23 @@
 # 09 — Grounded Generation, Citations, and Abstention
 
+## Start here: Make the source carry the claim
+
+Grounded generation means writing an answer that the retrieved evidence supports. A citation tells the reader where to check; it is not proof on its own. Abstention means saying there isn't enough evidence instead of filling in the gaps. Use it especially when the user might take an action based on the answer.
+
+### Follow a worked example
+
+The [toy 502 runbook](../../projects/01-developer-knowledge-assistant/knowledge/http-502.md) explains the upstream response and recommends comparing the two sets of logs. “Check both logs for the same request” is supported. “Restart the gateway immediately” is not, even if you attach the same citation. The offline lab quotes a passage exactly so you can inspect this boundary before adding a model.
+
+### Try it yourself
+
+Decide which claims you would allow: A) “A 502 can indicate an invalid upstream response.” B) “The request was refused because your firewall failed.” C) “Compare the gateway and upstream logs for the same request.”
+
+**Expected result:** A and C are supported by the sample. B names a cause the evidence never established, so omit it or say the cause is unknown. Check citation IDs and claim support separately.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Retrieval provides evidence; generation explains it
 
 After retrieving passages, the application builds a prompt that asks the model to answer using the available evidence. The answer should distinguish what the sources say from what remains unknown.

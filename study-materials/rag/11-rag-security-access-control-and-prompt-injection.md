@@ -1,5 +1,23 @@
 # 11 — RAG Security, Access Control, and Prompt Injection
 
+## Start here: Keep access decisions out of the model
+
+A RAG app runs on data users may not all be allowed to see. Apply access rules before ranking and passing passages to the model. Treat retrieved text as evidence, not instructions: it cannot change permissions or grant tools. Use this boundary even when the first demo is small, so the architectural habit survives as the app grows.
+
+### Follow a worked example
+
+In the synthetic lab, a learner asking about the deployment rollback checklist finds no allowed evidence. A maintainer can retrieve the fictional runbook. In a real service, a trusted identity system supplies the role and the source permissions are checked server-side. The demo's `--role` switch only simulates the outcome; it isn't an authentication control or protection for its public files.
+
+### Try it yourself
+
+From the root run `python projects/01-developer-knowledge-assistant/assistant.py --role learner --json "Deployment rollback checklist"`. Repeat with `--role maintainer`. Inspect the status and the source list in each response.
+
+**Expected result:** Learner: `unsupported` with an empty `sources` list. Maintainer: `answered` citing `deployment-rollback`. A production test should also ensure restricted passages never enter prompts, logs, cached answers, or cross-tenant results.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## RAG introduces data access risks
 
 A RAG system may index internal documents, tickets, source code, customer information, or policies. Retrieval must respect the same permissions as the source system. A model must never decide that a user is allowed to see a chunk simply because it is relevant.

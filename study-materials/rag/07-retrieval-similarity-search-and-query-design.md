@@ -1,5 +1,23 @@
 # 07 — Retrieval, Similarity Search, and Query Design
 
+## Start here: Search for evidence, not just a high score
+
+Retrieval finds candidate passages. **Top-k** is how many you keep; a score rule stops low-quality candidates from being treated as evidence. They do different jobs: top-k controls how much you inspect, while relevance checks decide whether any answer is supported. Treat a score rule as something to evaluate, not a universal constant.
+
+### Follow a worked example
+
+A toy search returns a 502 runbook at 0.84, a 504 page at 0.55, and Python setup at 0.12. With top-2 and a made-up minimum of 0.70, only the 502 runbook qualifies. A rewrite like “gateway error” could remove the very detail that distinguishes 502 from 504, so keep the original identifier.
+
+### Try it yourself
+
+Set the same toy minimum to 0.90. Does top-2 force the system to pass two documents? Then ask `HTTP 502` using the [offline lab](../../projects/01-developer-knowledge-assistant/README.md) and compare the kind of evidence it returns.
+
+**Expected result:** The toy search should pass **zero** documents and abstain. The offline lab should cite `http-502`, but it uses word overlap, not the toy scores. The point is to keep a separate “not enough evidence” decision.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Retrieval is the search stage
 
 Retrieval finds candidate chunks that may contain evidence for a question. The quality of this stage strongly influences the answer. A language model cannot reliably answer from evidence that the retriever never found.

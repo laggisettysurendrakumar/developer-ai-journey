@@ -1,5 +1,23 @@
 # 03 — Document Ingestion, Parsing, and Normalisation
 
+## Start here: Prepare the source without losing its meaning
+
+Ingestion is reading and registering a document. Parsing pulls out useful structure such as headings or table rows; normalisation makes the result consistent. The goal is not to clean as much as possible. It is to make the document searchable **without losing meaning or provenance**. Use structured parsing when headings, code, or tables change what a line means.
+
+### Follow a worked example
+
+Say the approved runbook says “HTTP 502 means the gateway received an invalid upstream response.” Store that sentence with a document ID such as `http-502`, the current source revision, the heading, and access metadata. You may remove trailing spaces, but don't remove the error number or flatten a table until its labels disappear. Likewise, if a paragraph says “do not restart,” losing “not” changes the instruction.
+
+### Try it yourself
+
+Make a toy record on paper from this raw line: `# HTTP 502 ⏎⏎ Check upstream logs.  ` (⏎ means a line break). Record its title, cleaned body, ID, and an example revision of `v2`. What happens if the same source revision is read again?
+
+**Expected result:** Title `HTTP 502`; body `Check upstream logs.`; ID `http-502`; revision `v2`. An idempotent importer should leave **one** published record for that revision, not create a second copy.
+
+## Reference notes
+
+The sections below give the implementation details once the example makes sense.
+
 ## Why ingestion quality matters
 
 The model cannot retrieve information that was never extracted or indexed correctly. Document ingestion converts source material into text and structured metadata that can be searched.
